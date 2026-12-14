@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { TopBar } from "@/components/sections/TopBar";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
-import { Star, Quote, Phone, Mail, MapPin, ExternalLink } from "lucide-react";
+import { Star, Quote, Phone, Mail, MapPin, ExternalLink, ChevronRight } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
+import { trackEmailClick, trackPhoneClick } from "@/lib/conversion-tracking";
 
 export const Route = createFileRoute("/reviews")({
   head: () => ({
@@ -150,27 +151,46 @@ function ReviewsPage() {
       <TopBar />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative py-24 px-4 overflow-hidden text-center text-white">
-        <img
-          src={heroImg}
-          alt="Jhay's Construction completed kitchen remodel"
-          className="absolute inset-0 size-full object-cover animate-fade-in"
-        />
-        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+      <main id="main-content">
+        {/* Visual Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="bg-gray-100/80 border-b border-gray-200 py-2.5 px-4">
+          <ol className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-600">
+            <li>
+              <Link to="/" className="hover:text-green-700 transition-colors">Home</Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="size-3 text-gray-400" />
+            </li>
+            <li className="font-semibold text-gray-900" aria-current="page">Reviews & Testimonials</li>
+          </ol>
+        </nav>
 
-        <div className="relative max-w-4xl mx-auto py-8">
-          <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
-            Testimonials
-          </span>
-          <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
-            What Our Customers Say
-          </h1>
-          <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Don't just take our word for it. Here's what homeowners across Howell, Perth Amboy, Woodbridge, and surrounding New Jersey communities have to say about their experience with Jhay's Construction.
-          </p>
-        </div>
-      </section>
+        {/* Hero Section */}
+        <section className="relative py-24 px-4 overflow-hidden text-center text-white">
+          <img
+            src={heroImg}
+            alt="Customer reviews for Jhay's Construction completed home renovations"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover animate-fade-in"
+          />
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+
+          <div className="relative max-w-4xl mx-auto py-8">
+            <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
+              Testimonials
+            </span>
+            <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
+              What Our Customers Say
+            </h1>
+            <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
+              Don't just take our word for it. Here's what homeowners across Howell Township, Freehold, Brick, Toms River, Jackson, and surrounding New Jersey communities have to say about their experience with Jhay's Construction.
+            </p>
+          </div>
+        </section>
 
       {/* Ratings Dashboard & Summary */}
       <section className="py-[60px] px-4 bg-white">
@@ -295,42 +315,54 @@ function ReviewsPage() {
             Had a great experience with Jhay's Construction? We'd love to hear from you!
           </p>
 
-          {/* Social Platforms Grid */}
-          <div className="grid sm:grid-cols-3 gap-5 mb-12 max-w-2xl mx-auto">
-            {[
-              { name: "Google My Business", color: "#4285F4", url: "#" },
-              { name: "Facebook", color: "#1877F2", url: "#" },
-              { name: "Yelp", color: "#E60023", url: "#" },
-            ].map((p) => (
-              <a
-                key={p.name}
-                href={p.url}
-                className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all font-semibold text-sm text-gray-700 shadow-sm"
-              >
-                <span>{p.name}</span>
-                <ExternalLink className="size-4 text-gray-400" />
-              </a>
-            ))}
+          {/* Social Platforms / Review Links */}
+          <div className="max-w-md mx-auto mb-12">
+            <a
+              href="https://www.google.com/maps?cid=14612765001879197538"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between p-4 rounded-xl border border-green-200 bg-green-50 hover:bg-green-100 transition-all font-semibold text-sm text-green-900 shadow-sm"
+            >
+              <div className="flex items-center gap-3">
+                <div className="size-8 rounded-full bg-white text-green-700 flex items-center justify-center font-bold">
+                  G
+                </div>
+                <span>Review Us on Google Business Profile</span>
+              </div>
+              <ExternalLink className="size-4 text-green-700" aria-hidden="true" />
+            </a>
           </div>
 
           {/* Contact Details Card */}
           <div className="bg-gray-50 border border-gray-150 rounded-2xl p-6 max-w-xl mx-auto text-left flex flex-col sm:flex-row justify-between gap-4">
             <div className="flex items-start gap-3">
-              <Phone className="size-5 text-[#008000] shrink-0 mt-0.5" />
+              <Phone className="size-5 text-[#008000] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Call Us</div>
-                <a href="tel:7326731569" className="font-bold text-gray-900 text-sm hover:text-[#008000] transition-colors">(732) 673-1569</a>
+                <a
+                  href="tel:7326731569"
+                  onClick={() => trackPhoneClick("reviews_page")}
+                  className="font-bold text-gray-900 text-sm hover:text-[#008000] transition-colors"
+                >
+                  (732) 673-1569
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Mail className="size-5 text-[#008000] shrink-0 mt-0.5" />
+              <Mail className="size-5 text-[#008000] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Email Us</div>
-                <a href="mailto:jhaycconstruction@gmail.com" className="font-bold text-gray-950 text-sm truncate hover:text-[#008000] transition-colors">jhaycconstruction@gmail.com</a>
+                <a
+                  href="mailto:jhaycconstruction@gmail.com"
+                  onClick={() => trackEmailClick("reviews_page")}
+                  className="font-bold text-gray-950 text-sm truncate hover:text-[#008000] transition-colors"
+                >
+                  jhaycconstruction@gmail.com
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <MapPin className="size-5 text-[#008000] shrink-0 mt-0.5" />
+              <MapPin className="size-5 text-[#008000] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Visit Us</div>
                 <div className="font-bold text-gray-900 text-xs leading-normal">
@@ -341,6 +373,7 @@ function ReviewsPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

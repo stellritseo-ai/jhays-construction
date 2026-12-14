@@ -66,19 +66,19 @@ export function AreasCovered() {
                 { name: "Brick Township", href: "/areas-we-serve/brick-township-nj" },
                 { name: "Lakewood", href: "/areas-we-serve/lakewood-nj" },
                 { name: "Toms River", href: "/areas-we-serve/toms-river-nj" },
-                { name: "Old Bridge", href: "/areas-we-serve" },
-                { name: "Perth Amboy", href: "/areas-we-serve" },
-                { name: "Woodbridge", href: "/areas-we-serve" },
-                { name: "Allentown", href: "/areas-we-serve" },
-                { name: "Fords", href: "/areas-we-serve" },
-                { name: "Robertsville", href: "/areas-we-serve" },
+                { name: "Old Bridge", href: "/areas-we-serve/old-bridge-nj" },
+                { name: "Perth Amboy", href: "/areas-we-serve/perth-amboy-nj" },
+                { name: "Woodbridge", href: "/areas-we-serve/woodbridge-nj" },
+                { name: "Allentown", href: "/areas-we-serve/allentown-nj" },
+                { name: "Wall Township", href: "/areas-we-serve" },
+                { name: "Manalapan", href: "/areas-we-serve" },
               ].map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 border border-gray-100 hover:border-[#008000]/40 hover:bg-[#008000]/5 transition-all group"
                 >
-                  <MapPin className="size-4 text-gray-400 group-hover:text-[#008000] transition-colors shrink-0" />
+                  <MapPin className="size-4 text-gray-400 group-hover:text-[#008000] transition-colors shrink-0" aria-hidden="true" />
                   <span className="text-sm font-semibold text-gray-700 group-hover:text-gray-950 transition-colors">
                     {item.name}
                   </span>

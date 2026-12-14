@@ -126,6 +126,22 @@
 @utility animate-float { animation: float 6s ease-in-out infinite; }
 @utility animate-fade-up { animation: fadeUp 0.7s ease-out both; }
 
+/* Accessible visually-hidden utility that reveals on focus (e.g. skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Defer off-screen rendering work while reserving intrinsic block size */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 /* Responsive Heading Font Size Overrides for Mobile Devices */
 @media (max-width: 640px) {
   .text-6xl,

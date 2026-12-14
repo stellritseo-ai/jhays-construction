@@ -64,8 +64,11 @@ export function WhyChoose() {
           <div className="relative order-first lg:order-none flex justify-center">
             <img
               src={teamImg}
-              alt="Jhay's Construction team"
+              alt="Jhay's Construction team delivering home improvement in Howell NJ"
+              width={380}
+              height={520}
               loading="lazy"
+              decoding="async"
               className="rounded-[1rem] shadow-md object-cover w-full max-w-[380px] h-[520px]"
             />
           </div>
@@ -89,12 +92,12 @@ function ValueItem({ v }: { v: { title: string; desc: string } }) {
         className="size-7 rounded-full text-white flex items-center justify-center shrink-0 mt-1"
         style={{ backgroundColor: "#008000" }}
       >
-        <ChevronsRight className="size-4" />
+        <ChevronsRight className="size-4" aria-hidden="true" />
       </div>
       <div>
-        <h4 className="font-display font-bold text-gray-900 text-lg mb-1.5">
+        <h3 className="font-display font-bold text-gray-900 text-lg mb-1.5">
           {v.title}
-        </h4>
+        </h3>
         <p className="text-sm text-gray-800 leading-relaxed">
           {v.desc}
         </p>

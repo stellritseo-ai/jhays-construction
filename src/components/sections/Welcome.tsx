@@ -1,16 +1,17 @@
 import { ChevronsRight } from "lucide-react";
 import welcomePng from "@/assets/welcome.png";
+import { trackPhoneClick } from "@/lib/conversion-tracking";
 
 export function Welcome() {
   return (
-    <section id="about" className="py-[60px] px-4 bg-white relative">
+    <section id="about" className="py-[60px] px-4 bg-white relative cv-auto">
       <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left Column: Content */}
         <div className="lg:col-span-7">
           {/* Welcome Badge with Logo Icon */}
           <div className="flex items-center gap-2 mb-4">
             {/* Minimal orange/green double triangle logo */}
-            <svg className="w-5 h-4 shrink-0" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="w-5 h-4 shrink-0" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M7 4L1 18H13L7 4Z" fill="#f97316" />
               <path d="M15 8L9 22H21L15 8Z" fill="#008000" />
             </svg>
@@ -28,7 +29,7 @@ export function Welcome() {
           </h3>
 
           <p className="text-gray-800 text-sm md:text-base mb-8 leading-relaxed">
-            Are you searching for a dependable general contractor in Howell Township, NJ? Jhay's Construction is a licensed home improvement contractor and construction company serving homeowners and businesses throughout Monmouth County, Ocean County, and Central New Jersey. From custom kitchen remodeling and luxury bathroom renovations to structural home additions, finished basements, paver patios, custom decks, and driveway paving, our owner-led team delivers transparent communication and lasting craftsmanship. Call us directly at <a href="tel:7326731569" className="font-bold text-[#008000] hover:underline">(732) 673-1569</a> for a free consultation.
+            Are you searching for a dependable general contractor in Howell Township, NJ? Jhay's Construction is a licensed home improvement contractor and construction company serving homeowners and businesses throughout Monmouth County, Ocean County, and Central New Jersey. From custom kitchen remodeling and luxury bathroom renovations to structural home additions, finished basements, paver patios, custom decks, and driveway paving, our owner-led team delivers transparent communication and lasting craftsmanship. Call us directly at <a href="tel:7326731569" onClick={() => trackPhoneClick("welcome_body")} className="font-bold text-[#008000] hover:underline">(732) 673-1569</a> for a free consultation.
           </p>
 
           {/* Our Mission Card */}
@@ -47,7 +48,7 @@ export function Welcome() {
             className="inline-flex items-center gap-2 text-white px-7 py-3.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition-all hover:scale-[1.01] cursor-pointer"
             style={{ backgroundColor: "#008000" }}
           >
-            Explore Our Company <ChevronsRight className="size-4" />
+            Explore Our Company <ChevronsRight className="size-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -55,8 +56,11 @@ export function Welcome() {
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
           <img
             src={welcomePng}
-            alt="Jhay's Construction Experience"
+            alt="Jhay's Construction Experience - General Contractor in Howell NJ"
+            width={510}
+            height={510}
             loading="lazy"
+            decoding="async"
             className="w-full max-w-[510px] h-auto object-contain"
           />
         </div>

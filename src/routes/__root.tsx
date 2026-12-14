@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { trackPhoneClick } from "../lib/conversion-tracking";
 import appCss from "../styles.css?url";
 import logoImg from "@/assets/logo.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -104,7 +105,11 @@ const localBusinessSchema = {
     { "@type": "City", "name": "Toms River, NJ" },
     { "@type": "City", "name": "Old Bridge, NJ" },
     { "@type": "City", "name": "Perth Amboy, NJ" },
-    { "@type": "City", "name": "Woodbridge, NJ" }
+    { "@type": "City", "name": "Woodbridge, NJ" },
+    { "@type": "City", "name": "Allentown, NJ" },
+    { "@type": "AdministrativeArea", "name": "Monmouth County, NJ" },
+    { "@type": "AdministrativeArea", "name": "Ocean County, NJ" },
+    { "@type": "AdministrativeArea", "name": "Middlesex County, NJ" }
   ],
   "description": "Jhay's Construction is a licensed and insured residential and commercial general contractor serving Howell Township, NJ and surrounding Monmouth, Ocean, and Middlesex County areas. Specializing in kitchen remodeling, bathroom renovation, basement finishing, home additions, patio installation, and driveway paving.",
   "hasMap": "https://www.google.com/maps?cid=14612765001879197538",
@@ -178,7 +183,7 @@ const localBusinessSchema = {
     ]
   },
   "sameAs": [
-    "https://www.jhaysconstruction.com"
+    "https://www.google.com/maps?cid=14612765001879197538"
   ]
 };
 
@@ -239,7 +244,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "icon", type: "image/png", href: logoImg },
-      { rel: "canonical", href: "https://www.jhaysconstruction.com/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" },
@@ -285,6 +289,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#main-content"
+        className="visually-hidden focus:not-visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:text-[#111827] focus:px-4 focus:py-2 focus:rounded-md focus:shadow-xl focus:border-2 focus:border-[#1a7c1a] focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
       <div className="pb-14 md:pb-0">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
@@ -294,10 +305,11 @@ function RootComponent() {
       <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden">
         <a
           href="tel:7326731569"
+          onClick={() => trackPhoneClick("mobile_sticky_bar")}
           className="flex-1 inline-flex items-center justify-center gap-2 bg-[#1a7c1a] text-white py-2.5 px-3 rounded-lg font-bold text-xs shadow hover:bg-green-800 transition-colors"
           aria-label="Call Jhay's Construction (732) 673-1569"
         >
-          <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
           </svg>
           Call (732) 673-1569

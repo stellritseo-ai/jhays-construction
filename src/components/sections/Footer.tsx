@@ -1,12 +1,22 @@
-import { ChevronRight, Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { ChevronRight, MapPin, Phone, Mail, FileText } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import logoImg from "@/assets/logo.png";
 import { servicesList } from "./Services";
+import { trackEmailClick, trackPhoneClick } from "@/lib/conversion-tracking";
 
 export function Footer() {
   return (
     <footer className="relative bg-foreground text-white/80 pt-20 pb-6 px-4 overflow-hidden">
-      <img src={heroImg} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-10" />
+      <img
+        src={heroImg}
+        alt=""
+        aria-hidden="true"
+        width={1920}
+        height={1080}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 size-full object-cover opacity-10"
+      />
       <div className="relative max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div>
@@ -15,23 +25,33 @@ export function Footer() {
                 <img
                   src={logoImg}
                   alt="Jhay's Construction Logo"
+                  width={160}
+                  height={64}
                   className="h-16 w-auto object-contain brightness-0 invert"
                 />
               </a>
             </div>
             <p className="text-sm text-white/70 leading-relaxed mb-4">
-              Jhay's Construction has been serving New Jersey homeowners for over two decades with quality craftsmanship and honest pricing.
+              Jhay's Construction has been serving New Jersey homeowners for over two decades with licensed craftsmanship, honest pricing, and transparent communication.
             </p>
-            <div className="flex gap-3">
-              {[Facebook, Instagram, Twitter, Linkedin].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="size-9 rounded-full glass grid place-items-center hover:bg-[#008000] transition-colors"
-                >
-                  <Icon className="size-4" />
-                </a>
-              ))}
+            <div className="flex flex-wrap gap-2 pt-2">
+              <a
+                href="https://www.google.com/maps?cid=14612765001879197538"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Jhay's Construction Google Business Profile"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass text-xs text-white hover:bg-[#008000] transition-colors"
+              >
+                <MapPin className="size-3.5 text-green-400" aria-hidden="true" />
+                <span>Google Profile</span>
+              </a>
+              <a
+                href="/estimate"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass text-xs text-white hover:bg-[#008000] transition-colors"
+              >
+                <FileText className="size-3.5 text-green-400" aria-hidden="true" />
+                <span>Free Quote</span>
+              </a>
             </div>
           </div>
           <FooterCol
@@ -42,6 +62,7 @@ export function Footer() {
               { label: "Services", href: "/services" },
               { label: "Areas We Serve", href: "/areas-we-serve" },
               { label: "Our Work", href: "/work" },
+              { label: "Guides & Cost Hub", href: "/guides" },
               { label: "Reviews", href: "/reviews" },
               { label: "Free Estimate", href: "/estimate" },
               { label: "Contact", href: "/contact" },
@@ -60,7 +81,10 @@ export function Footer() {
               { label: "Brick Township, NJ", href: "/areas-we-serve/brick-township-nj" },
               { label: "Lakewood, NJ", href: "/areas-we-serve/lakewood-nj" },
               { label: "Toms River, NJ", href: "/areas-we-serve/toms-river-nj" },
-              { label: "View All 25-Mile Radius", href: "/areas-we-serve" },
+              { label: "Old Bridge, NJ", href: "/areas-we-serve/old-bridge-nj" },
+              { label: "Woodbridge, NJ", href: "/areas-we-serve/woodbridge-nj" },
+              { label: "Perth Amboy, NJ", href: "/areas-we-serve/perth-amboy-nj" },
+              { label: "Allentown, NJ", href: "/areas-we-serve/allentown-nj" },
             ]}
           />
         </div>
@@ -77,14 +101,26 @@ export function Footer() {
             >
               735 Hulses Corner Rd, Howell Township, NJ 07731
             </a>
-            <a href="tel:7326731569" className="hover:text-white transition-colors">(732) 673-1569</a>
-            <a href="mailto:jhaycconstruction@gmail.com" className="hover:text-white transition-colors">jhaycconstruction@gmail.com</a>
+            <a
+              href="tel:7326731569"
+              onClick={() => trackPhoneClick("footer")}
+              className="hover:text-white transition-colors"
+            >
+              (732) 673-1569
+            </a>
+            <a
+              href="mailto:jhaycconstruction@gmail.com"
+              onClick={() => trackEmailClick("footer")}
+              className="hover:text-white transition-colors"
+            >
+              jhaycconstruction@gmail.com
+            </a>
           </address>
         </div>
 
         {/* Copyright */}
         <div className="border-t border-white/10 mt-6 pt-6 flex flex-wrap justify-between items-center gap-4 text-xs text-white/60">
-          <div>© {new Date().getFullYear()} Jhay's Construction. All Rights Reserved. Design By <a href="https://stellrit.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors underline underline-offset-2">StellR IT LLC</a></div>
+          <div>© {new Date().getFullYear()} Jhay's Construction. All Rights Reserved. Serving Monmouth, Ocean & Middlesex Counties, NJ.</div>
           <div className="flex gap-5">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>
@@ -104,12 +140,12 @@ interface FooterItem {
 function FooterCol({ title, items }: { title: string; items: FooterItem[] }) {
   return (
     <div>
-      <h4 className="font-display font-bold text-white mb-4">{title}</h4>
+      <h3 className="font-display font-bold text-base text-white mb-4">{title}</h3>
       <ul className="space-y-2 text-sm">
         {items.map((i) => (
           <li key={i.label}>
             <a href={i.href} className="text-white/70 hover:text-white hover:pl-1 inline-flex items-center gap-1.5 transition-all">
-              <ChevronRight className="size-3 text-[#008000]" /> {i.label}
+              <ChevronRight className="size-3 text-[#008000]" aria-hidden="true" /> {i.label}
             </a>
           </li>
         ))}

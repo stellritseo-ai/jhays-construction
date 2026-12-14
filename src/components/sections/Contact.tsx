@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Phone, MapPin, Mail, Clock, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
 import { servicesList } from "./Services";
 import { submitLeadForm } from "@/lib/submit-lead";
+import { trackEmailClick, trackPhoneClick } from "@/lib/conversion-tracking";
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -46,7 +47,7 @@ export function Contact() {
     }
   };
   return (
-    <section id="contact" className="py-[60px] px-4 text-white" style={{ backgroundColor: "#008000" }}>
+    <section id="contact" className="py-[60px] px-4 text-white cv-auto" style={{ backgroundColor: "#008000" }}>
       <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left: Contact Info */}
         <div className="lg:col-span-6">
@@ -63,33 +64,67 @@ export function Contact() {
           </p>
 
           <div className="space-y-4">
-            {[
-              { icon: Phone, label: "Phone Number", value: "(732) 673-1569", href: "tel:7326731569" },
-              { icon: MapPin, label: "Address", value: "735 Hulses Corner Rd, Howell Township, NJ 07731", href: "https://www.google.com/maps/place/735+Hulses+Corner+Rd,+Howell+Township,+NJ+07731" },
-              { icon: Mail, label: "Email Address", value: "jhaycconstruction@gmail.com", href: "mailto:jhaycconstruction@gmail.com" },
-              { icon: Clock, label: "Working Hours", value: "Mon - Fri: 8:00 AM - 6:00 PM | Sat: 9:00 AM - 2:00 PM | Sun: Closed" },
-            ].map((c) => (
-              <div key={c.label} className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:bg-white/15 transition-colors">
-                <div
-                  className="size-11 rounded-full flex items-center justify-center shrink-0 bg-white text-[#008000]"
-                >
-                  <c.icon className="size-5" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-widest text-white/60 font-bold mb-0.5">{c.label}</div>
-                  {c.href ? (
-                    <a href={c.href} className="font-semibold text-white hover:text-white/80 transition-colors">
-                      {c.value}
-                    </a>
-                  ) : (
-                    <div className="font-semibold text-white">{c.value}</div>
-                  )}
-                </div>
+            <div className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:bg-white/15 transition-colors">
+              <div className="size-11 rounded-full flex items-center justify-center shrink-0 bg-white text-[#008000]">
+                <Phone className="size-5" aria-hidden="true" />
               </div>
-            ))}
+              <div>
+                <div className="text-xs uppercase tracking-widest text-white/60 font-bold mb-0.5">Phone Number</div>
+                <a
+                  href="tel:7326731569"
+                  onClick={() => trackPhoneClick("contact_section")}
+                  className="font-semibold text-white hover:text-white/80 transition-colors"
+                >
+                  (732) 673-1569
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:bg-white/15 transition-colors">
+              <div className="size-11 rounded-full flex items-center justify-center shrink-0 bg-white text-[#008000]">
+                <MapPin className="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-white/60 font-bold mb-0.5">Address</div>
+                <a
+                  href="https://www.google.com/maps/place/735+Hulses+Corner+Rd,+Howell+Township,+NJ+07731"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white hover:text-white/80 transition-colors"
+                >
+                  735 Hulses Corner Rd, Howell Township, NJ 07731
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:bg-white/15 transition-colors">
+              <div className="size-11 rounded-full flex items-center justify-center shrink-0 bg-white text-[#008000]">
+                <Mail className="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-white/60 font-bold mb-0.5">Email Address</div>
+                <a
+                  href="mailto:jhaycconstruction@gmail.com"
+                  onClick={() => trackEmailClick("contact_section")}
+                  className="font-semibold text-white hover:text-white/80 transition-colors"
+                >
+                  jhaycconstruction@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:bg-white/15 transition-colors">
+              <div className="size-11 rounded-full flex items-center justify-center shrink-0 bg-white text-[#008000]">
+                <Clock className="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-white/60 font-bold mb-0.5">Working Hours</div>
+                <div className="font-semibold text-white">Mon - Fri: 8:00 AM - 6:00 PM | Sat: 9:00 AM - 2:00 PM | Sun: Closed</div>
+              </div>
+            </div>
 
             <div className="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
-              <ShieldCheck className="size-10 text-white" />
+              <ShieldCheck className="size-10 text-white" aria-hidden="true" />
               <div className="text-sm">
                 <div className="font-bold text-white">Licensed, Insured & Bonded</div>
                 <div className="text-white/70 text-xs">Your protection, our promise.</div>
@@ -103,11 +138,12 @@ export function Contact() {
           {submitted ? (
             <div className="text-center py-10">
               <div className="size-16 rounded-full bg-green-100 text-[#008000] flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 className="size-10" />
+                <CheckCircle2 className="size-10" aria-hidden="true" />
               </div>
               <h3 className="font-display font-bold text-2xl mb-4 text-gray-900">Message Sent!</h3>
               <p className="text-gray-600 mb-8">We've received your request and will respond within 24 hours.</p>
               <button
+                type="button"
                 onClick={() => setSubmitted(false)}
                 className="text-[#008000] font-bold text-sm hover:underline cursor-pointer"
               >
@@ -120,10 +156,14 @@ export function Contact() {
               <form className="space-y-5" onSubmit={handleFormSubmit} noValidate>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Your Name *</label>
+                    <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Your Name <span className="text-red-600">*</span>
+                    </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
+                      autoComplete="name"
                       required
                       value={formData.name}
                       onChange={handleInputChange}
@@ -132,10 +172,15 @@ export function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Email Address *</label>
+                    <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Email Address <span className="text-red-600">*</span>
+                    </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
+                      autoComplete="email"
+                      inputMode="email"
                       required
                       value={formData.email}
                       onChange={handleInputChange}
@@ -146,10 +191,15 @@ export function Contact() {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Phone Number *</label>
+                    <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Phone Number <span className="text-red-600">*</span>
+                    </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       name="phone"
+                      autoComplete="tel"
+                      inputMode="tel"
                       required
                       value={formData.phone}
                       onChange={handleInputChange}
@@ -158,9 +208,12 @@ export function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Select Service</label>
+                    <label htmlFor="contact-service" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Select Service
+                    </label>
                     <div className="relative">
                       <select
+                        id="contact-service"
                         name="service"
                         value={formData.service}
                         onChange={handleInputChange}
@@ -173,7 +226,7 @@ export function Contact() {
                           </option>
                         ))}
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                         <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                           <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                         </svg>
@@ -182,8 +235,11 @@ export function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Project Details</label>
+                  <label htmlFor="contact-details" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    Project Details
+                  </label>
                   <textarea
+                    id="contact-details"
                     name="details"
                     rows={4}
                     value={formData.details}
@@ -202,7 +258,7 @@ export function Contact() {
                     <span>Sending Message...</span>
                   ) : (
                     <>
-                      Send Message <ArrowRight className="size-4" />
+                      Send Message <ArrowRight className="size-4" aria-hidden="true" />
                     </>
                   )}
                 </button>

@@ -19,12 +19,18 @@ import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AreasWeServeIndexRouteImport } from './routes/areas-we-serve/index'
+import { Route as AreasWeServeAllentownNjRouteImport } from './routes/areas-we-serve/allentown-nj'
 import { Route as AreasWeServeBrickTownshipNjRouteImport } from './routes/areas-we-serve/brick-township-nj'
 import { Route as AreasWeServeFreeholdNjRouteImport } from './routes/areas-we-serve/freehold-nj'
 import { Route as AreasWeServeHowellNjRouteImport } from './routes/areas-we-serve/howell-nj'
 import { Route as AreasWeServeJacksonTownshipNjRouteImport } from './routes/areas-we-serve/jackson-township-nj'
 import { Route as AreasWeServeLakewoodNjRouteImport } from './routes/areas-we-serve/lakewood-nj'
+import { Route as AreasWeServeOldBridgeNjRouteImport } from './routes/areas-we-serve/old-bridge-nj'
+import { Route as AreasWeServePerthAmboyNjRouteImport } from './routes/areas-we-serve/perth-amboy-nj'
 import { Route as AreasWeServeTomsRiverNjRouteImport } from './routes/areas-we-serve/toms-river-nj'
+import { Route as AreasWeServeWoodbridgeNjRouteImport } from './routes/areas-we-serve/woodbridge-nj'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesBasementFinishingRouteImport } from './routes/services/basement-finishing'
 import { Route as ServicesBathroomFittingRouteImport } from './routes/services/bathroom-fitting'
@@ -88,6 +94,11 @@ const AreasWeServeIndexRoute = AreasWeServeIndexRouteImport.update({
   path: '/areas-we-serve/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasWeServeAllentownNjRoute = AreasWeServeAllentownNjRouteImport.update({
+  id: '/areas-we-serve/allentown-nj',
+  path: '/areas-we-serve/allentown-nj',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AreasWeServeBrickTownshipNjRoute =
   AreasWeServeBrickTownshipNjRouteImport.update({
     id: '/areas-we-serve/brick-township-nj',
@@ -115,9 +126,36 @@ const AreasWeServeLakewoodNjRoute = AreasWeServeLakewoodNjRouteImport.update({
   path: '/areas-we-serve/lakewood-nj',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasWeServeOldBridgeNjRoute = AreasWeServeOldBridgeNjRouteImport.update({
+  id: '/areas-we-serve/old-bridge-nj',
+  path: '/areas-we-serve/old-bridge-nj',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasWeServePerthAmboyNjRoute =
+  AreasWeServePerthAmboyNjRouteImport.update({
+    id: '/areas-we-serve/perth-amboy-nj',
+    path: '/areas-we-serve/perth-amboy-nj',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AreasWeServeTomsRiverNjRoute = AreasWeServeTomsRiverNjRouteImport.update({
   id: '/areas-we-serve/toms-river-nj',
   path: '/areas-we-serve/toms-river-nj',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasWeServeWoodbridgeNjRoute =
+  AreasWeServeWoodbridgeNjRouteImport.update({
+    id: '/areas-we-serve/woodbridge-nj',
+    path: '/areas-we-serve/woodbridge-nj',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -195,12 +233,17 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
+  '/areas-we-serve/allentown-nj': typeof AreasWeServeAllentownNjRoute
   '/areas-we-serve/brick-township-nj': typeof AreasWeServeBrickTownshipNjRoute
   '/areas-we-serve/freehold-nj': typeof AreasWeServeFreeholdNjRoute
   '/areas-we-serve/howell-nj': typeof AreasWeServeHowellNjRoute
   '/areas-we-serve/jackson-township-nj': typeof AreasWeServeJacksonTownshipNjRoute
   '/areas-we-serve/lakewood-nj': typeof AreasWeServeLakewoodNjRoute
+  '/areas-we-serve/old-bridge-nj': typeof AreasWeServeOldBridgeNjRoute
+  '/areas-we-serve/perth-amboy-nj': typeof AreasWeServePerthAmboyNjRoute
   '/areas-we-serve/toms-river-nj': typeof AreasWeServeTomsRiverNjRoute
+  '/areas-we-serve/woodbridge-nj': typeof AreasWeServeWoodbridgeNjRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/services/basement-finishing': typeof ServicesBasementFinishingRoute
   '/services/bathroom-fitting': typeof ServicesBathroomFittingRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
@@ -213,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/services/patios': typeof ServicesPatiosRoute
   '/services/room-additions': typeof ServicesRoomAdditionsRoute
   '/areas-we-serve/': typeof AreasWeServeIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -225,12 +269,17 @@ export interface FileRoutesByTo {
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
+  '/areas-we-serve/allentown-nj': typeof AreasWeServeAllentownNjRoute
   '/areas-we-serve/brick-township-nj': typeof AreasWeServeBrickTownshipNjRoute
   '/areas-we-serve/freehold-nj': typeof AreasWeServeFreeholdNjRoute
   '/areas-we-serve/howell-nj': typeof AreasWeServeHowellNjRoute
   '/areas-we-serve/jackson-township-nj': typeof AreasWeServeJacksonTownshipNjRoute
   '/areas-we-serve/lakewood-nj': typeof AreasWeServeLakewoodNjRoute
+  '/areas-we-serve/old-bridge-nj': typeof AreasWeServeOldBridgeNjRoute
+  '/areas-we-serve/perth-amboy-nj': typeof AreasWeServePerthAmboyNjRoute
   '/areas-we-serve/toms-river-nj': typeof AreasWeServeTomsRiverNjRoute
+  '/areas-we-serve/woodbridge-nj': typeof AreasWeServeWoodbridgeNjRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/services/basement-finishing': typeof ServicesBasementFinishingRoute
   '/services/bathroom-fitting': typeof ServicesBathroomFittingRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
@@ -243,6 +292,7 @@ export interface FileRoutesByTo {
   '/services/patios': typeof ServicesPatiosRoute
   '/services/room-additions': typeof ServicesRoomAdditionsRoute
   '/areas-we-serve': typeof AreasWeServeIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
@@ -256,12 +306,17 @@ export interface FileRoutesById {
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
+  '/areas-we-serve/allentown-nj': typeof AreasWeServeAllentownNjRoute
   '/areas-we-serve/brick-township-nj': typeof AreasWeServeBrickTownshipNjRoute
   '/areas-we-serve/freehold-nj': typeof AreasWeServeFreeholdNjRoute
   '/areas-we-serve/howell-nj': typeof AreasWeServeHowellNjRoute
   '/areas-we-serve/jackson-township-nj': typeof AreasWeServeJacksonTownshipNjRoute
   '/areas-we-serve/lakewood-nj': typeof AreasWeServeLakewoodNjRoute
+  '/areas-we-serve/old-bridge-nj': typeof AreasWeServeOldBridgeNjRoute
+  '/areas-we-serve/perth-amboy-nj': typeof AreasWeServePerthAmboyNjRoute
   '/areas-we-serve/toms-river-nj': typeof AreasWeServeTomsRiverNjRoute
+  '/areas-we-serve/woodbridge-nj': typeof AreasWeServeWoodbridgeNjRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/services/basement-finishing': typeof ServicesBasementFinishingRoute
   '/services/bathroom-fitting': typeof ServicesBathroomFittingRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
@@ -274,6 +329,7 @@ export interface FileRoutesById {
   '/services/patios': typeof ServicesPatiosRoute
   '/services/room-additions': typeof ServicesRoomAdditionsRoute
   '/areas-we-serve/': typeof AreasWeServeIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -288,12 +344,17 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/terms'
     | '/work'
+    | '/areas-we-serve/allentown-nj'
     | '/areas-we-serve/brick-township-nj'
     | '/areas-we-serve/freehold-nj'
     | '/areas-we-serve/howell-nj'
     | '/areas-we-serve/jackson-township-nj'
     | '/areas-we-serve/lakewood-nj'
+    | '/areas-we-serve/old-bridge-nj'
+    | '/areas-we-serve/perth-amboy-nj'
     | '/areas-we-serve/toms-river-nj'
+    | '/areas-we-serve/woodbridge-nj'
+    | '/guides/$slug'
     | '/services/basement-finishing'
     | '/services/bathroom-fitting'
     | '/services/bathroom-remodeling'
@@ -306,6 +367,7 @@ export interface FileRouteTypes {
     | '/services/patios'
     | '/services/room-additions'
     | '/areas-we-serve/'
+    | '/guides/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -318,12 +380,17 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/terms'
     | '/work'
+    | '/areas-we-serve/allentown-nj'
     | '/areas-we-serve/brick-township-nj'
     | '/areas-we-serve/freehold-nj'
     | '/areas-we-serve/howell-nj'
     | '/areas-we-serve/jackson-township-nj'
     | '/areas-we-serve/lakewood-nj'
+    | '/areas-we-serve/old-bridge-nj'
+    | '/areas-we-serve/perth-amboy-nj'
     | '/areas-we-serve/toms-river-nj'
+    | '/areas-we-serve/woodbridge-nj'
+    | '/guides/$slug'
     | '/services/basement-finishing'
     | '/services/bathroom-fitting'
     | '/services/bathroom-remodeling'
@@ -336,6 +403,7 @@ export interface FileRouteTypes {
     | '/services/patios'
     | '/services/room-additions'
     | '/areas-we-serve'
+    | '/guides'
     | '/services'
   id:
     | '__root__'
@@ -348,12 +416,17 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/terms'
     | '/work'
+    | '/areas-we-serve/allentown-nj'
     | '/areas-we-serve/brick-township-nj'
     | '/areas-we-serve/freehold-nj'
     | '/areas-we-serve/howell-nj'
     | '/areas-we-serve/jackson-township-nj'
     | '/areas-we-serve/lakewood-nj'
+    | '/areas-we-serve/old-bridge-nj'
+    | '/areas-we-serve/perth-amboy-nj'
     | '/areas-we-serve/toms-river-nj'
+    | '/areas-we-serve/woodbridge-nj'
+    | '/guides/$slug'
     | '/services/basement-finishing'
     | '/services/bathroom-fitting'
     | '/services/bathroom-remodeling'
@@ -366,6 +439,7 @@ export interface FileRouteTypes {
     | '/services/patios'
     | '/services/room-additions'
     | '/areas-we-serve/'
+    | '/guides/'
     | '/services/'
   fileRoutesById: FileRoutesById
 }
@@ -379,12 +453,17 @@ export interface RootRouteChildren {
   SitemapRoute: typeof SitemapRoute
   TermsRoute: typeof TermsRoute
   WorkRoute: typeof WorkRoute
+  AreasWeServeAllentownNjRoute: typeof AreasWeServeAllentownNjRoute
   AreasWeServeBrickTownshipNjRoute: typeof AreasWeServeBrickTownshipNjRoute
   AreasWeServeFreeholdNjRoute: typeof AreasWeServeFreeholdNjRoute
   AreasWeServeHowellNjRoute: typeof AreasWeServeHowellNjRoute
   AreasWeServeJacksonTownshipNjRoute: typeof AreasWeServeJacksonTownshipNjRoute
   AreasWeServeLakewoodNjRoute: typeof AreasWeServeLakewoodNjRoute
+  AreasWeServeOldBridgeNjRoute: typeof AreasWeServeOldBridgeNjRoute
+  AreasWeServePerthAmboyNjRoute: typeof AreasWeServePerthAmboyNjRoute
   AreasWeServeTomsRiverNjRoute: typeof AreasWeServeTomsRiverNjRoute
+  AreasWeServeWoodbridgeNjRoute: typeof AreasWeServeWoodbridgeNjRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   ServicesBasementFinishingRoute: typeof ServicesBasementFinishingRoute
   ServicesBathroomFittingRoute: typeof ServicesBathroomFittingRoute
   ServicesBathroomRemodelingRoute: typeof ServicesBathroomRemodelingRoute
@@ -397,6 +476,7 @@ export interface RootRouteChildren {
   ServicesPatiosRoute: typeof ServicesPatiosRoute
   ServicesRoomAdditionsRoute: typeof ServicesRoomAdditionsRoute
   AreasWeServeIndexRoute: typeof AreasWeServeIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -472,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AreasWeServeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas-we-serve/allentown-nj': {
+      id: '/areas-we-serve/allentown-nj'
+      path: '/areas-we-serve/allentown-nj'
+      fullPath: '/areas-we-serve/allentown-nj'
+      preLoaderRoute: typeof AreasWeServeAllentownNjRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/areas-we-serve/brick-township-nj': {
       id: '/areas-we-serve/brick-township-nj'
       path: '/areas-we-serve/brick-township-nj'
@@ -507,11 +594,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AreasWeServeLakewoodNjRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas-we-serve/old-bridge-nj': {
+      id: '/areas-we-serve/old-bridge-nj'
+      path: '/areas-we-serve/old-bridge-nj'
+      fullPath: '/areas-we-serve/old-bridge-nj'
+      preLoaderRoute: typeof AreasWeServeOldBridgeNjRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas-we-serve/perth-amboy-nj': {
+      id: '/areas-we-serve/perth-amboy-nj'
+      path: '/areas-we-serve/perth-amboy-nj'
+      fullPath: '/areas-we-serve/perth-amboy-nj'
+      preLoaderRoute: typeof AreasWeServePerthAmboyNjRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/areas-we-serve/toms-river-nj': {
       id: '/areas-we-serve/toms-river-nj'
       path: '/areas-we-serve/toms-river-nj'
       fullPath: '/areas-we-serve/toms-river-nj'
       preLoaderRoute: typeof AreasWeServeTomsRiverNjRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas-we-serve/woodbridge-nj': {
+      id: '/areas-we-serve/woodbridge-nj'
+      path: '/areas-we-serve/woodbridge-nj'
+      fullPath: '/areas-we-serve/woodbridge-nj'
+      preLoaderRoute: typeof AreasWeServeWoodbridgeNjRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -611,12 +733,17 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapRoute: SitemapRoute,
   TermsRoute: TermsRoute,
   WorkRoute: WorkRoute,
+  AreasWeServeAllentownNjRoute: AreasWeServeAllentownNjRoute,
   AreasWeServeBrickTownshipNjRoute: AreasWeServeBrickTownshipNjRoute,
   AreasWeServeFreeholdNjRoute: AreasWeServeFreeholdNjRoute,
   AreasWeServeHowellNjRoute: AreasWeServeHowellNjRoute,
   AreasWeServeJacksonTownshipNjRoute: AreasWeServeJacksonTownshipNjRoute,
   AreasWeServeLakewoodNjRoute: AreasWeServeLakewoodNjRoute,
+  AreasWeServeOldBridgeNjRoute: AreasWeServeOldBridgeNjRoute,
+  AreasWeServePerthAmboyNjRoute: AreasWeServePerthAmboyNjRoute,
   AreasWeServeTomsRiverNjRoute: AreasWeServeTomsRiverNjRoute,
+  AreasWeServeWoodbridgeNjRoute: AreasWeServeWoodbridgeNjRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   ServicesBasementFinishingRoute: ServicesBasementFinishingRoute,
   ServicesBathroomFittingRoute: ServicesBathroomFittingRoute,
   ServicesBathroomRemodelingRoute: ServicesBathroomRemodelingRoute,
@@ -629,6 +756,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesPatiosRoute: ServicesPatiosRoute,
   ServicesRoomAdditionsRoute: ServicesRoomAdditionsRoute,
   AreasWeServeIndexRoute: AreasWeServeIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

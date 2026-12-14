@@ -13,12 +13,17 @@ export interface EmailPayload {
   details?: string;
   message?: string;
   referral?: string;
+  photoFileName?: string;
 }
 
 export async function sendEmailWithZoho(payload: EmailPayload) {
   const user = process.env.ZOHO_SMTP_USER;
   const pass = process.env.ZOHO_SMTP_PASS;
-  const recipient = process.env.NOTIFICATION_RECIPIENT_EMAIL || "eva@stellrit.com";
+  const businessEmail = "jhaycconstruction@gmail.com";
+  const configuredRecipient = process.env.NOTIFICATION_RECIPIENT_EMAIL || "eva@stellrit.com";
+  const recipient = configuredRecipient.toLowerCase().includes(businessEmail)
+    ? configuredRecipient
+    : `${businessEmail}, ${configuredRecipient}`;
   const primaryHost = process.env.ZOHO_SMTP_HOST || "smtppro.zoho.com";
 
   if (!user || !pass) {
@@ -64,6 +69,7 @@ export async function sendEmailWithZoho(payload: EmailPayload) {
               ${payload.preferredDate ? `<tr><th>Preferred Date</th><td>${payload.preferredDate}</td></tr>` : ""}
               ${payload.preferredTime ? `<tr><th>Preferred Time</th><td>${payload.preferredTime}</td></tr>` : ""}
               ${payload.referral ? `<tr><th>Referral Source</th><td>${payload.referral}</td></tr>` : ""}
+              ${payload.photoFileName ? `<tr><th>Project Photos Attached</th><td>${payload.photoFileName}</td></tr>` : ""}
             </table>
 
             ${

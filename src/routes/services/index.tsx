@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { TopBar } from "@/components/sections/TopBar";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { servicesList } from "@/components/sections/Services";
 import heroImg from "@/assets/hero.jpg";
+import { trackPhoneClick } from "@/lib/conversion-tracking";
 import {
   ArrowRight,
   ShieldCheck,
@@ -147,44 +149,53 @@ const coreServices = [
 function ServicesIndexPage() {
   return (
     <div className="min-h-screen bg-white">
+      <TopBar />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[480px] flex items-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImg})` }}
-        />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(10,40,10,0.88) 0%, rgba(26,124,26,0.78) 100%)" }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 py-24 text-white">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-5">
-            <a href="/" className="inline-block bg-white/20 text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-white/30 hover:bg-white/30 transition-colors">Home</a>
-            <span className="text-white/60 text-xs">›</span>
-            <span className="text-white/90 text-xs font-semibold">Services</span>
-          </nav>
-          <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-5 max-w-3xl">
-            General Contracting &amp; <span style={{ color: "#6ee65a" }}>Remodeling Services</span>
-          </h1>
-          <p className="text-xl text-white/90 max-w-2xl mb-8 leading-relaxed">
-            Trusted craftsmanship for every corner of your home. From interior kitchen and bath transformations to structural home additions, paver patios, and driveway paving in Howell, NJ.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/estimate"
-              className="inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-lg text-sm tracking-wide shadow-xl transition-all hover:scale-105"
-              style={{ background: "#1a7c1a" }}
-            >
-              Request a Free Estimate <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="tel:7326731569"
-              className="inline-flex items-center gap-2 font-bold px-8 py-4 rounded-lg text-sm tracking-wide bg-white text-gray-800 shadow-xl hover:bg-gray-50 transition-all"
-            >
-              Call (732) 673-1569
-            </a>
+      <main id="main-content">
+        {/* Hero Section */}
+        <section className="relative min-h-[480px] flex items-center overflow-hidden">
+          <img
+            src={heroImg}
+            alt="General contracting and remodeling services in Howell NJ by Jhay's Construction"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(10,40,10,0.88) 0%, rgba(26,124,26,0.78) 100%)" }} />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 py-24 text-white">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-5">
+              <Link to="/" className="inline-block bg-white/20 text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-white/30 hover:bg-white/30 transition-colors">Home</Link>
+              <span className="text-white/60 text-xs">›</span>
+              <span className="text-white/90 text-xs font-semibold">Services</span>
+            </nav>
+            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-5 max-w-3xl">
+              General Contracting &amp; <span style={{ color: "#6ee65a" }}>Remodeling Services</span>
+            </h1>
+            <p className="text-xl text-white/90 max-w-2xl mb-8 leading-relaxed">
+              Trusted craftsmanship for every corner of your home. From interior kitchen and bath transformations to structural home additions, paver patios, and driveway paving in Howell, NJ.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="/estimate"
+                className="inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-lg text-sm tracking-wide shadow-xl transition-all hover:scale-105"
+                style={{ background: "#1a7c1a" }}
+              >
+                Request a Free Estimate <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="tel:7326731569"
+                onClick={() => trackPhoneClick("services_hub_hero")}
+                className="inline-flex items-center gap-2 font-bold px-8 py-4 rounded-lg text-sm tracking-wide bg-white text-gray-800 shadow-xl hover:bg-gray-50 transition-all"
+              >
+                Call (732) 673-1569
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Services Grid */}
       <section className="py-24 bg-[#fbfbfb]">
@@ -301,6 +312,7 @@ function ServicesIndexPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

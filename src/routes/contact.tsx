@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { TopBar } from "@/components/sections/TopBar";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { trackEmailClick, trackPhoneClick } from "@/lib/conversion-tracking";
 import {
   Phone,
   Mail,
@@ -23,7 +24,8 @@ import {
   Info,
   Users,
   Search,
-  CheckCircle
+  CheckCircle,
+  ChevronRight
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import { submitLeadForm } from "@/lib/submit-lead";
@@ -58,11 +60,24 @@ export const Route = createFileRoute("/contact")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.jhaysconstruction.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.jhaysconstruction.com/contact" }
+          ]
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
           "@type": "ContactPage",
+          "@id": "https://www.jhaysconstruction.com/contact#page",
           "name": "Contact Jhay's Construction",
           "url": "https://www.jhaysconstruction.com/contact",
           "mainEntity": {
             "@type": "GeneralContractor",
+            "@id": "https://www.jhaysconstruction.com/#business",
             "name": "Jhay's Construction",
             "telephone": "+17326731569",
             "email": "jhaycconstruction@gmail.com",
@@ -279,30 +294,49 @@ function ContactPage() {
       <TopBar />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative py-24 px-4 overflow-hidden text-center text-white">
-        <img
-          src={heroImg}
-          alt="Jhay's Construction project site"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+      <main id="main-content">
+        {/* Visual Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="bg-gray-100/80 border-b border-gray-200 py-2.5 px-4">
+          <ol className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-600">
+            <li>
+              <Link to="/" className="hover:text-green-700 transition-colors">Home</Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="size-3 text-gray-400" />
+            </li>
+            <li className="font-semibold text-gray-900" aria-current="page">Contact Us</li>
+          </ol>
+        </nav>
 
-        <div className="relative max-w-4xl mx-auto py-12">
-          <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
-            Get In Touch
-          </span>
-          <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
-            Let's Talk About Your<br />Home Project
-          </h1>
-          <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed mb-6">
-            Whether you're ready to start or just exploring ideas, our team is here to help. Call, email, or visit us — we make getting in touch easy.
-          </p>
-          <div className="max-w-xl mx-auto border-l-4 pl-4 italic text-sm text-white/80 leading-relaxed" style={{ borderColor: "#ffffff" }}>
-            "Have a question about your upcoming project? Ready to schedule your free estimate? Need a quick quote? Reach out — we respond within 24 hours."
+        {/* Hero Section */}
+        <section className="relative py-24 px-4 overflow-hidden text-center text-white">
+          <img
+            src={heroImg}
+            alt="Jhay's Construction project site and consultation in Howell NJ"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+
+          <div className="relative max-w-4xl mx-auto py-12">
+            <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
+              Get In Touch
+            </span>
+            <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
+              Let's Talk About Your<br />Home Project
+            </h1>
+            <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed mb-6">
+              Whether you're ready to start or just exploring ideas, our team is here to help. Call, email, or visit us — we make getting in touch easy.
+            </p>
+            <div className="max-w-xl mx-auto border-l-4 pl-4 italic text-sm text-white/80 leading-relaxed" style={{ borderColor: "#ffffff" }}>
+              "Have a question about your upcoming project? Ready to schedule your free estimate? Need a quick quote? Reach out — we respond within 24 hours."
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Contact Methods Grid */}
       <section className="py-[60px] px-4 bg-white">
@@ -405,44 +439,47 @@ function ContactPage() {
               </div>
             </div>
 
-            {/* Social Media Card */}
+            {/* Social Media & Map Listing Card */}
             <div className="bg-gray-50 border border-gray-100 rounded-[2rem] p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
               <div>
                 <div
                   className="size-11 rounded-2xl flex items-center justify-center text-white mb-6"
                   style={{ backgroundColor: "#008000" }}
                 >
-                  <Users className="size-5" />
+                  <MapPin className="size-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-display font-bold text-gray-900 text-lg mb-4">🌐 Social Media</h3>
+                <h3 className="font-display font-bold text-gray-900 text-lg mb-4">📍 Online & Reviews</h3>
                 <div className="space-y-3.5">
-                  <a href="#" className="flex items-center justify-between hover:text-[#008000] transition-colors group">
+                  <a
+                    href="https://www.google.com/maps?cid=14612765001879197538"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between hover:text-[#008000] transition-colors group p-2.5 rounded-xl bg-white border border-gray-200"
+                  >
                     <div>
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Facebook</div>
-                      <div className="font-bold text-gray-900 group-hover:text-[#008000] text-sm">@JhaysConstructionNJ</div>
-                    </div>
-                    <Facebook className="size-4 text-gray-400" />
-                  </a>
-                  <a href="#" className="flex items-center justify-between hover:text-[#008000] transition-colors group">
-                    <div>
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Instagram</div>
-                      <div className="font-bold text-gray-900 group-hover:text-[#008000] text-sm">@JhaysConstruction</div>
-                    </div>
-                    <Instagram className="size-4 text-gray-400" />
-                  </a>
-                  <a href="#" className="flex items-center justify-between hover:text-[#008000] transition-colors group">
-                    <div>
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Google My Business</div>
-                      <div className="font-bold text-gray-900 group-hover:text-[#008000] text-xs leading-normal">
+                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Google Profile</div>
+                      <div className="font-bold text-gray-900 group-hover:text-[#008000] text-xs">
                         Jhay's Construction – Howell, NJ
                       </div>
                     </div>
-                    <Star className="size-4 text-yellow-400 fill-current" />
+                    <Star className="size-4 text-yellow-400 fill-current" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="/work"
+                    className="flex items-center justify-between hover:text-[#008000] transition-colors group p-2.5 rounded-xl bg-white border border-gray-200"
+                  >
+                    <div>
+                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Portfolio</div>
+                      <div className="font-bold text-gray-900 group-hover:text-[#008000] text-xs">
+                        View Project Gallery & Case Studies
+                      </div>
+                    </div>
+                    <ArrowRight className="size-4 text-[#008000]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
-              <div className="text-xs text-[#008000] bg-white border border-[#008000]/10 rounded-xl p-3 leading-relaxed font-bold">
-                Follow us for project photos, special offers, and home improvement tips.
+              <div className="text-xs text-[#008000] bg-white border border-[#008000]/10 rounded-xl p-3 leading-relaxed font-bold mt-4">
+                Serving Monmouth, Ocean & Middlesex Counties with trusted craftsmanship.
               </div>
             </div>
           </div>
@@ -507,12 +544,14 @@ function ContactPage() {
                 <form onSubmit={handleFormSubmit} className="space-y-6" noValidate>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                        Full Name *
+                      <label htmlFor="contact-fullName" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                        Full Name <span className="text-red-600">*</span>
                       </label>
                       <input
+                        id="contact-fullName"
                         type="text"
                         name="fullName"
+                        autoComplete="name"
                         required
                         value={formData.fullName}
                         onChange={handleInputChange}
@@ -521,12 +560,15 @@ function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                        Phone Number *
+                      <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                        Phone Number <span className="text-red-600">*</span>
                       </label>
                       <input
+                        id="contact-phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
                         required
                         value={formData.phone}
                         onChange={handleInputChange}
@@ -538,12 +580,15 @@ function ContactPage() {
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                        Email Address *
+                      <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                        Email Address <span className="text-red-600">*</span>
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        inputMode="email"
                         required
                         value={formData.email}
                         onChange={handleInputChange}
@@ -552,12 +597,14 @@ function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      <label htmlFor="contact-address" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                         Street Address (optional)
                       </label>
                       <input
+                        id="contact-address"
                         type="text"
                         name="address"
+                        autoComplete="street-address"
                         value={formData.address}
                         onChange={handleInputChange}
                         placeholder="735 Hulses Corner Rd, Howell"
@@ -568,39 +615,40 @@ function ContactPage() {
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      <label htmlFor="contact-serviceInterested" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                         Service Interested In
                       </label>
                       <div className="relative">
                         <select
+                          id="contact-serviceInterested"
                           name="serviceInterested"
                           value={formData.serviceInterested}
                           onChange={handleInputChange}
                           className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-gray-900 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all appearance-none cursor-pointer"
                         >
                           <option value="">Select service type</option>
-                          <option value="Bathroom">Bathroom</option>
-                          <option value="Kitchen">Kitchen</option>
-                          <option value="Patio">Patio</option>
-                          <option value="Decking">Decking</option>
-                          <option value="Driveway">Driveway</option>
-                          <option value="Room Addition">Room Addition</option>
+                          <option value="Kitchen Remodeling">Kitchen Remodeling</option>
+                          <option value="Bathroom Remodeling">Bathroom Remodeling</option>
+                          <option value="Patio Installation">Patio Installation</option>
+                          <option value="Driveway Paving">Driveway Paving</option>
+                          <option value="Home Additions">Home Additions</option>
                           <option value="Basement Finishing">Basement Finishing</option>
                           <option value="Other">Other</option>
                           <option value="Not Sure Yet">Not Sure Yet</option>
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                           <ChevronDown className="size-4.5" />
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      <label htmlFor="contact-bestTime" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                         Best Time To Reach You
                       </label>
                       <div className="relative">
                         <select
+                          id="contact-bestTime"
                           name="bestTime"
                           value={formData.bestTime}
                           onChange={handleInputChange}
@@ -612,7 +660,7 @@ function ContactPage() {
                           <option value="Evening">Evening</option>
                           <option value="Anytime">Anytime</option>
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                           <ChevronDown className="size-4.5" />
                         </div>
                       </div>
@@ -641,10 +689,11 @@ function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Message / Questions *
+                    <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Message / Questions <span className="text-red-600">*</span>
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       rows={5}
                       required
@@ -656,11 +705,12 @@ function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    <label htmlFor="contact-referral" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                       How Did You Hear About Us? (optional)
                     </label>
                     <div className="relative">
                       <select
+                        id="contact-referral"
                         name="referral"
                         value={formData.referral}
                         onChange={handleInputChange}
@@ -673,7 +723,7 @@ function ContactPage() {
                         <option value="Flyer">Flyer</option>
                         <option value="Other">Other</option>
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                         <ChevronDown className="size-4.5" />
                       </div>
                     </div>
@@ -942,6 +992,7 @@ function ContactPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

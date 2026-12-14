@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Phone, ChevronDown, Menu, X } from "lucide-react";
+import { Phone, ChevronDown, Menu, X, BookOpen } from "lucide-react";
 import logoImg from "@/assets/logo.png";
+import { trackPhoneClick } from "@/lib/conversion-tracking";
 
 const serviceLinks = [
   { label: "Kitchen Remodeling", href: "/services/kitchen-remodeling" },
@@ -17,6 +18,7 @@ const navLinks = [
   { label: "SERVICES", href: "/services" },
   { label: "AREAS WE SERVE", href: "/areas-we-serve" },
   { label: "OUR WORK", href: "/work" },
+  { label: "GUIDES", href: "/guides" },
   { label: "REVIEWS", href: "/reviews" },
   { label: "FREE ESTIMATE", href: "/estimate" },
   { label: "CONTACT US", href: "/contact" },
@@ -33,7 +35,9 @@ export function Header() {
         <a href="/" className="flex items-center shrink-0 py-[5px]">
           <img
             src={logoImg}
-            alt="Jhay's Construction"
+            alt="Jhay's Construction Logo - General Contractor Howell NJ"
+            width={180}
+            height={96}
             className="h-24 w-auto object-contain"
           />
         </a>
@@ -111,6 +115,7 @@ export function Header() {
           {/* Call Now Button */}
           <a
             href="tel:7326731569"
+            onClick={() => trackPhoneClick("header_call_now")}
             className="hidden md:flex flex-col items-center justify-center gap-0.5 text-white text-xs font-bold px-4 py-3 rounded-md shrink-0"
             style={{ backgroundColor: "#1a7c1a", minWidth: "80px" }}
           >
@@ -161,7 +166,7 @@ export function Header() {
               </div>
             )}
 
-            {navLinks.slice(2).map((link) => (
+            {navLinks.slice(3).map((link) => (
               <a
                 key={link.label}
                 href={link.href}
@@ -174,6 +179,7 @@ export function Header() {
             <div className="px-6 py-3">
               <a
                 href="tel:7326731569"
+                onClick={() => trackPhoneClick("mobile_nav_call_now")}
                 className="flex items-center gap-2 justify-center text-white text-sm font-bold px-4 py-3 rounded-md w-full"
                 style={{ backgroundColor: "#1a7c1a" }}
               >

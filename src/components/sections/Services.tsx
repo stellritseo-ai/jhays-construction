@@ -90,8 +90,11 @@ export function Services() {
               <img
                 src={s.img}
                 alt={s.imgAlt || s.title}
+                width={600}
+                height={400}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
+                decoding="async"
               />
 
               {/* Dark overlay — always visible */}
@@ -109,26 +112,28 @@ export function Services() {
                       className="size-14 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: "#1a7c1a" }}
                     >
-                      <s.icon className="size-7 text-white" />
+                      <s.icon className="size-7 text-white" aria-hidden="true" />
                     </div>
                     <h3 className="font-bold text-lg leading-tight text-white transition-colors duration-300">
-                      {s.title}
+                      <a href={s.href} className="hover:underline">
+                        {s.title}
+                      </a>
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="text-[15px] leading-relaxed text-white/90 transition-all duration-300 group-hover:mb-4">
+                  <p className="text-[15px] leading-relaxed text-white/90 transition-all duration-300 mb-2">
                     {s.desc}
                   </p>
 
-                  {/* Read More button (hidden until hover) */}
-                  <div className="overflow-hidden max-h-0 opacity-0 group-hover:max-h-[48px] group-hover:opacity-100 transition-all duration-300 ease-in-out">
+                  {/* Read More button */}
+                  <div className="pt-2">
                     <a
                       href={s.href}
-                      className="inline-flex items-center gap-1 px-5 py-2 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110"
+                      className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-semibold text-white transition-all hover:brightness-110 shadow-sm"
                       style={{ backgroundColor: "#1a7c1a" }}
                     >
-                      Read More
+                      Explore Service →
                     </a>
                   </div>
                 </div>

@@ -13,6 +13,22 @@ import { Contact } from "@/components/sections/Contact";
 import { AreasCovered } from "@/components/sections/AreasCovered";
 import { Footer } from "@/components/sections/Footer";
 
+const homeWebPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.jhaysconstruction.com/#webpage",
+  "url": "https://www.jhaysconstruction.com/",
+  "name": "General Contractor in Howell, NJ | Jhay's Construction",
+  "description": "Jhay's Construction is Howell Township's trusted general contractor for kitchen remodeling, bathroom renovation, basement finishing, home additions, patio installation, and driveway paving.",
+  "isPartOf": {
+    "@id": "https://www.jhaysconstruction.com/#website"
+  },
+  "about": {
+    "@id": "https://www.jhaysconstruction.com/#business"
+  },
+  "inLanguage": "en-US"
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -30,6 +46,12 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: "https://www.jhaysconstruction.com/" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(homeWebPageSchema),
+      },
+    ],
   }),
   component: Index,
 });
@@ -39,16 +61,18 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <TopBar />
       <Header />
-      <Hero />
-      <Welcome />
-      <CTAStrip />
-      <Services />
-      <Stats />
-      <WhyChoose />
-      <Gallery />
-      <Testimonials />
-      <Contact />
-      <AreasCovered />
+      <main id="main-content">
+        <Hero />
+        <Welcome />
+        <CTAStrip />
+        <Services />
+        <Stats />
+        <WhyChoose />
+        <Gallery />
+        <Testimonials />
+        <Contact />
+        <AreasCovered />
+      </main>
       <Footer />
     </div>
   );

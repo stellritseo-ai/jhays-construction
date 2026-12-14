@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { TopBar } from "@/components/sections/TopBar";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { trackEmailClick, trackPhoneClick } from "@/lib/conversion-tracking";
 import {
   Phone,
   Mail,
@@ -21,7 +22,9 @@ import {
   ThumbsUp,
   Sparkles,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  ChevronRight,
+  Camera
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import { submitLeadForm } from "@/lib/submit-lead";
@@ -61,6 +64,20 @@ export const Route = createFileRoute("/estimate")({
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.jhaysconstruction.com/" },
             { "@type": "ListItem", "position": 2, "name": "Free Estimate", "item": "https://www.jhaysconstruction.com/estimate" }
           ]
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://www.jhaysconstruction.com/estimate#page",
+          "name": "Free Construction & Remodeling Estimate | Jhay's Construction",
+          "url": "https://www.jhaysconstruction.com/estimate",
+          "description": "Request a free in-home or virtual consultation and line-item estimate for kitchen, bathroom, patio, driveway, addition, or basement remodeling.",
+          "isPartOf": {
+            "@id": "https://www.jhaysconstruction.com/#website"
+          }
         }),
       },
       {
@@ -216,6 +233,7 @@ function EstimatePage() {
     prefTime: "",
     description: "",
     referral: "",
+    photoFileName: "",
   });
 
   const handleInputChange = (
@@ -257,6 +275,7 @@ function EstimatePage() {
         preferredTime: formData.prefTime || "Not specified",
         details: formData.description || "Not specified",
         referral: formData.referral || "Not specified",
+        photoFileName: formData.photoFileName || undefined,
       });
 
       setSubmitted(true);
@@ -289,37 +308,56 @@ function EstimatePage() {
       <TopBar />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative py-24 px-4 overflow-hidden text-center text-white">
-        <img
-          src={heroImg}
-          alt="Jhay's Construction estimation consulting"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+      <main id="main-content">
+        {/* Visual Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="bg-gray-100/80 border-b border-gray-200 py-2.5 px-4">
+          <ol className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-600">
+            <li>
+              <Link to="/" className="hover:text-green-700 transition-colors">Home</Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="size-3 text-gray-400" />
+            </li>
+            <li className="font-semibold text-gray-900" aria-current="page">Free Estimate</li>
+          </ol>
+        </nav>
 
-        <div className="relative max-w-4xl mx-auto py-12">
-          <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
-            <Sparkles className="size-3.5 fill-[#008000]" /> Jhay's Free Estimate
-          </span>
-          <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
-            Your Project Deserves A<br />Fair, Accurate Quote
-          </h1>
-          <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-            Tell us about your vision, and we'll provide a detailed, line-item estimate — completely free. No hidden fees, no surprises, no obligation.
-          </p>
-          <button
-            onClick={scrollToForm}
-            className="inline-flex items-center gap-2 text-green-800 bg-white hover:bg-gray-150 px-8 py-4 rounded-full font-bold text-base shadow-lg transition-all hover:scale-[1.02] cursor-pointer"
-          >
-            Request Your Free Estimate Now <ArrowRight className="size-4 text-[#008000]" />
-          </button>
+        {/* Hero Section */}
+        <section className="relative py-24 px-4 overflow-hidden text-center text-white">
+          <img
+            src={heroImg}
+            alt="Jhay's Construction consultation and estimation in Howell NJ"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
 
-          <p className="mt-8 text-xs text-white/80 italic font-medium max-w-md mx-auto">
-            "Transparent pricing. Detailed estimates. Zero pressure. Just honest advice from local experts you can trust."
-          </p>
-        </div>
-      </section>
+          <div className="relative max-w-4xl mx-auto py-12">
+            <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
+              <Sparkles className="size-3.5 fill-[#008000]" /> Jhay's Free Estimate
+            </span>
+            <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
+              Your Project Deserves A<br />Fair, Accurate Quote
+            </h1>
+            <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+              Tell us about your vision, and we'll provide a detailed, line-item estimate — completely free. No hidden fees, no surprises, no obligation.
+            </p>
+            <button
+              onClick={scrollToForm}
+              className="inline-flex items-center gap-2 text-green-800 bg-white hover:bg-gray-150 px-8 py-4 rounded-full font-bold text-base shadow-lg transition-all hover:scale-[1.02] cursor-pointer"
+            >
+              Request Your Free Estimate Now <ArrowRight className="size-4 text-[#008000]" />
+            </button>
+
+            <p className="mt-8 text-xs text-white/80 italic font-medium max-w-md mx-auto">
+              "Transparent pricing. Detailed estimates. Zero pressure. Just honest advice from local experts you can trust."
+            </p>
+          </div>
+        </section>
 
       {/* Why Choose Jhay's For Your Estimate? */}
       <section className="py-[60px] px-4 bg-white">
@@ -502,16 +540,18 @@ function EstimatePage() {
               <form onSubmit={handleSubmit} className="space-y-8" noValidate>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Full Name *
+                    <label htmlFor="estimate-fullName" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Full Name <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <User className="size-4" />
                       </span>
                       <input
+                        id="estimate-fullName"
                         type="text"
                         name="fullName"
+                        autoComplete="name"
                         required
                         value={formData.fullName}
                         onChange={handleInputChange}
@@ -521,16 +561,19 @@ function EstimatePage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Phone Number *
+                    <label htmlFor="estimate-phone" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Phone Number <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Phone className="size-4" />
                       </span>
                       <input
+                        id="estimate-phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
                         required
                         value={formData.phone}
                         onChange={handleInputChange}
@@ -543,16 +586,19 @@ function EstimatePage() {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Email Address *
+                    <label htmlFor="estimate-email" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Email Address <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Mail className="size-4" />
                       </span>
                       <input
+                        id="estimate-email"
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        inputMode="email"
                         required
                         value={formData.email}
                         onChange={handleInputChange}
@@ -562,20 +608,22 @@ function EstimatePage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Street Address + City *
+                    <label htmlFor="estimate-address" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Street Address + City <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <MapPin className="size-4" />
                       </span>
                       <input
+                        id="estimate-address"
                         type="text"
                         name="address"
+                        autoComplete="street-address"
                         required
                         value={formData.address}
                         onChange={handleInputChange}
-                        placeholder="735 Hulses Corner Rd, Howell"
+                        placeholder="735 Hulses Corner Rd, Howell, NJ"
                         className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all"
                       />
                     </div>
@@ -584,14 +632,15 @@ function EstimatePage() {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                      Project Type *
+                    <label htmlFor="estimate-projectType" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Project Type <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Building className="size-4" />
                       </span>
                       <select
+                        id="estimate-projectType"
                         name="projectType"
                         required
                         value={formData.projectType}
@@ -599,30 +648,30 @@ function EstimatePage() {
                         className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3.5 text-sm text-gray-900 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all appearance-none cursor-pointer"
                       >
                         <option value="">Select project type</option>
-                        <option value="Bathroom">Bathroom</option>
-                        <option value="Kitchen">Kitchen</option>
-                        <option value="Patio">Patio</option>
-                        <option value="Decking">Decking</option>
-                        <option value="Driveway">Driveway</option>
-                        <option value="Room Addition">Room Addition</option>
+                        <option value="Kitchen Remodeling">Kitchen Remodeling</option>
+                        <option value="Bathroom Remodeling">Bathroom Remodeling</option>
+                        <option value="Patio Installation">Patio Installation</option>
+                        <option value="Driveway Paving">Driveway Paving</option>
+                        <option value="Home Additions">Home Additions</option>
                         <option value="Basement Finishing">Basement Finishing</option>
                         <option value="Multiple Projects">Multiple Projects</option>
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                         <ChevronDown className="size-4.5" />
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    <label htmlFor="estimate-contactMethod" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                       Preferred Contact Method
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Phone className="size-4" />
                       </span>
                       <select
+                        id="estimate-contactMethod"
                         name="contactMethod"
                         value={formData.contactMethod}
                         onChange={handleInputChange}
@@ -633,7 +682,7 @@ function EstimatePage() {
                         <option value="Email">Email</option>
                         <option value="Text">Text</option>
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                         <ChevronDown className="size-4.5" />
                       </div>
                     </div>
@@ -642,14 +691,15 @@ function EstimatePage() {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    <label htmlFor="estimate-prefDate" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                       Preferred Date for Consultation
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Calendar className="size-4" />
                       </span>
                       <input
+                        id="estimate-prefDate"
                         type="date"
                         name="prefDate"
                         value={formData.prefDate}
@@ -660,14 +710,15 @@ function EstimatePage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                    <label htmlFor="estimate-prefTime" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                       Preferred Time
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
                         <Clock className="size-4" />
                       </span>
                       <select
+                        id="estimate-prefTime"
                         name="prefTime"
                         value={formData.prefTime}
                         onChange={handleInputChange}
@@ -679,7 +730,7 @@ function EstimatePage() {
                         <option value="Evening">Evening</option>
                         <option value="Flexible">Flexible</option>
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
                         <ChevronDown className="size-4.5" />
                       </div>
                     </div>
@@ -687,46 +738,70 @@ function EstimatePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                  <label htmlFor="estimate-description" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
                     Brief Project Description
                   </label>
                   <div className="relative">
-                    <span className="absolute top-3.5 left-3.5 flex items-start pointer-events-none text-gray-400">
+                    <span className="absolute top-3.5 left-3.5 flex items-start pointer-events-none text-gray-400" aria-hidden="true">
                       <MessageSquare className="size-4" />
                     </span>
                     <textarea
+                      id="estimate-description"
                       name="description"
                       rows={4}
                       value={formData.description}
                       onChange={handleInputChange}
-                      placeholder="Describe your vision, dimensions, or specific requests..."
+                      placeholder="Describe your vision, approximate square footage, timeline, or specific requests..."
                       className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all resize-none"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                    How Did You Hear About Us? (optional)
-                  </label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                      <Briefcase className="size-4" />
-                    </span>
-                    <select
-                      name="referral"
-                      value={formData.referral}
-                      onChange={handleInputChange}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3.5 text-sm text-gray-900 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all appearance-none cursor-pointer"
-                    >
-                      <option value="">Choose an option</option>
-                      <option value="Google">Google</option>
-                      <option value="Facebook">Facebook</option>
-                      <option value="Referral">Referral</option>
-                      <option value="Other">Other</option>
-                    </select>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
-                      <ChevronDown className="size-4.5" />
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="estimate-photoFileName" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      Photo or Plan Reference (optional)
+                    </label>
+                    <div className="relative">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
+                        <Camera className="size-4" />
+                      </span>
+                      <input
+                        id="estimate-photoFileName"
+                        type="text"
+                        name="photoFileName"
+                        value={formData.photoFileName}
+                        onChange={handleInputChange}
+                        placeholder="e.g. Existing kitchen photo / Google Drive link"
+                        className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="estimate-referral" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                      How Did You Hear About Us? (optional)
+                    </label>
+                    <div className="relative">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400" aria-hidden="true">
+                        <Briefcase className="size-4" />
+                      </span>
+                      <select
+                        id="estimate-referral"
+                        name="referral"
+                        value={formData.referral}
+                        onChange={handleInputChange}
+                        className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3.5 text-sm text-gray-900 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all appearance-none cursor-pointer"
+                      >
+                        <option value="">Choose an option</option>
+                        <option value="Google">Google Search</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Referral">Neighbor / Friend Referral</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500" aria-hidden="true">
+                        <ChevronDown className="size-4.5" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -741,7 +816,7 @@ function EstimatePage() {
                     <span>Submitting Request...</span>
                   ) : (
                     <>
-                      Send My Free Estimate Request <ArrowRight className="size-4" />
+                      Send My Free Estimate Request <ArrowRight className="size-4" aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -881,6 +956,7 @@ function EstimatePage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

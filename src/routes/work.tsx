@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { TopBar } from "@/components/sections/TopBar";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
+import { trackPhoneClick } from "@/lib/conversion-tracking";
 import {
   ArrowRight,
   X,
@@ -16,6 +17,10 @@ import {
   Sparkles,
   Award,
   MapPin,
+  Calendar,
+  Layers,
+  Wrench,
+  CheckCircle2
 } from "lucide-react";
 import p1 from "@/assets/g1.png";
 import p2 from "@/assets/g2.png";
@@ -251,25 +256,31 @@ const projects = [
 
 const spotlights = [
   {
-    img: b1,
-    title: "Bathroom Transformation",
+    img: bathroomImg,
+    title: "Master Bathroom Spa Remodel",
     location: "Howell Township, NJ",
-    before: "Outdated 1980s layout, leaking fixtures, and worn vinyl flooring.",
-    after: "Modern spa oasis with marble tiling, seamless glass door, dual rain-shower heads, and a custom double vanity.",
+    before: "Outdated 1980s layout, leaking fixtures, worn fiberglass insert, and stained vinyl flooring.",
+    after: "Modern spa retreat with Schluter-KERDI waterproof walk-in shower, marble-look porcelain tile, frameless glass enclosure, and double vanity.",
+    serviceHref: "/services/bathroom-remodeling",
+    serviceLabel: "Bathroom Remodeling",
   },
   {
-    img: b2,
-    title: "Kitchen Overhaul",
+    img: kitchenImg,
+    title: "Open-Concept Kitchen Renovation",
     location: "Freehold, NJ",
-    before: "Cramped dark oak cabinets, cracked countertops, and outdated lighting.",
-    after: "Open-concept culinary layout, custom shaker cabinets, quartz waterfall island, and built-in professional appliances.",
+    before: "Cramped dark cabinets, damaged laminate countertops, and closed-off partition walls.",
+    after: "Open-concept layout with custom solid-wood shaker cabinets, Calacatta quartz waterfall island, and under-cabinet LED task lighting.",
+    serviceHref: "/services/kitchen-remodeling",
+    serviceLabel: "Kitchen Remodeling",
   },
   {
     img: b3,
-    title: "Outdoor Living Oasis",
-    location: "Brick, NJ",
-    before: "Uneven patchy lawn and old, rotting wooden steps.",
-    after: "Premium multi-level paver patio, fire pit seating area, custom retaining wall, and integrated landscape lighting.",
+    title: "Custom Paver Patio & Outdoor Living",
+    location: "Brick Township, NJ",
+    before: "Uneven patchy lawn, poor grading causing moisture at the foundation, and rotting wood steps.",
+    after: "Interlocking concrete paver patio with a 6-inch compacted DGA base, curved retaining sitting wall, and integrated fire pit.",
+    serviceHref: "/services/patio-installation",
+    serviceLabel: "Patio Installation",
   },
 ];
 
@@ -322,95 +333,126 @@ function OurWorkPage() {
       <TopBar />
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative py-24 px-4 overflow-hidden text-center text-white">
-        <img
-          src={heroImg}
-          alt="Jhay's Construction completed deck project"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
+      <main id="main-content">
+        {/* Visual Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="bg-gray-100/80 border-b border-gray-200 py-2.5 px-4">
+          <ol className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-600">
+            <li>
+              <Link to="/" className="hover:text-green-700 transition-colors">Home</Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="size-3 text-gray-400" />
+            </li>
+            <li className="font-semibold text-gray-900" aria-current="page">Our Work</li>
+          </ol>
+        </nav>
 
-        <div className="relative max-w-4xl mx-auto py-12">
-          <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
-            <Camera className="size-3.5 fill-[#008000]" /> Project Gallery
-          </span>
-          <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
-            Crafting Spaces You'll<br />Love to Live In
-          </h1>
-          <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Explore our gallery of completed home remodeling projects across Howell Township and surrounding New Jersey areas. From dream kitchens and luxurious bathrooms to custom decks and finished basements.
-          </p>
-        </div>
-      </section>
+        {/* Hero Section */}
+        <section className="relative py-24 px-4 overflow-hidden text-center text-white">
+          <img
+            src={heroImg}
+            alt="Completed home remodeling and construction craftsmanship by Jhay's Construction"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,128,0,0.85)" }} />
 
-      {/* Before & After Transformations Spotlight */}
-      <section className="py-[60px] px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="inline-flex items-center gap-2 text-[#008000] text-xs uppercase tracking-widest font-bold mb-4">
-              <span className="size-1.5 rounded-full bg-[#008000]" /> Transformations
+          <div className="relative max-w-4xl mx-auto py-12">
+            <span className="inline-flex items-center gap-2 bg-white text-[#008000] px-5 py-1.5 rounded-full text-xs uppercase tracking-widest font-bold mb-6">
+              <Camera className="size-3.5 fill-[#008000]" /> Project Gallery
             </span>
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-gray-900 mb-3">
-              Before & After Spotlights
-            </h2>
-            <p className="text-gray-600 text-sm md:text-base max-w-xl mx-auto">
-              Real results for real homeowners. See the impact of our professional remodeling services.
+            <h1 className="font-display font-bold text-4xl md:text-6xl mb-6 leading-tight">
+              Crafting Spaces You'll<br />Love to Live In
+            </h1>
+            <p className="text-white/90 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
+              Explore our gallery of completed home remodeling projects across Howell Township and surrounding New Jersey areas. From dream kitchens and luxurious bathrooms to custom patios, driveways, and structural additions.
             </p>
           </div>
+        </section>
 
-          <div className="grid lg:grid-cols-3 gap-8">
-            {spotlights.map((s, idx) => (
-              <div
-                key={idx}
-                className="bg-gray-50 border border-gray-150 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="relative h-[250px] overflow-hidden">
-                  <img
-                    src={s.img}
-                    alt={`${s.title} completed remodeling project in ${s.location} by Jhay's Construction`}
-                    loading="lazy"
-                    width={500}
-                    height={250}
-                    className="w-full h-full object-cover hover:scale-102 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 bg-[#008000] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    Completed Project
+        {/* Before & After Transformations Spotlight */}
+        <section className="py-[60px] px-4 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-2 text-[#008000] text-xs uppercase tracking-widest font-bold mb-4">
+                <span className="size-1.5 rounded-full bg-[#008000]" /> Transformations
+              </span>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-gray-900 mb-3">
+                Before & After Spotlights
+              </h2>
+              <p className="text-gray-600 text-sm md:text-base max-w-xl mx-auto">
+                Real results for real New Jersey homeowners. See the impact of our professional remodeling services.
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-3 gap-8">
+              {spotlights.map((s, idx) => (
+                <div
+                  key={idx}
+                  className="bg-gray-50 border border-gray-150 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-[250px] overflow-hidden">
+                      <img
+                        src={s.img}
+                        alt={`${s.title} completed remodeling project in ${s.location} by Jhay's Construction`}
+                        loading="lazy"
+                        decoding="async"
+                        width={500}
+                        height={250}
+                        className="w-full h-full object-cover hover:scale-102 transition-transform duration-500"
+                      />
+                      <div className="absolute top-4 left-4 bg-[#008000] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Completed Project
+                      </div>
+                    </div>
+
+                    <div className="p-6 md:p-8">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h3 className="font-display font-bold text-gray-900 text-lg leading-tight">
+                            {s.title}
+                          </h3>
+                          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">
+                            {s.location}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 text-xs md:text-sm">
+                        <div className="flex items-start gap-2.5">
+                          <span className="text-red-500 font-bold uppercase tracking-wider shrink-0 mt-0.5 text-[10px]">
+                            Before:
+                          </span>
+                          <p className="text-gray-500 italic">{s.before}</p>
+                        </div>
+                        <div className="flex items-start gap-2.5 pt-2 border-t border-gray-200">
+                          <span className="text-[#008000] font-bold uppercase tracking-wider shrink-0 mt-0.5 text-[10px]">
+                            After:
+                          </span>
+                          <p className="text-gray-700 font-medium">{s.after}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 md:px-8 md:pb-8 pt-0">
+                    <a
+                      href={s.serviceHref}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 hover:underline"
+                    >
+                      Learn more about our {s.serviceLabel} →
+                    </a>
                   </div>
                 </div>
-
-                <div className="p-6 md:p-8">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="font-display font-bold text-gray-900 text-lg leading-tight">
-                        {s.title}
-                      </h3>
-                      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">
-                        {s.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 text-xs md:text-sm">
-                    <div className="flex items-start gap-2.5">
-                      <span className="text-red-500 font-bold uppercase tracking-wider shrink-0 mt-0.5 text-[10px]">
-                        Before:
-                      </span>
-                      <p className="text-gray-500 italic">{s.before}</p>
-                    </div>
-                    <div className="flex items-start gap-2.5 pt-2 border-t border-gray-200">
-                      <span className="text-[#008000] font-bold uppercase tracking-wider shrink-0 mt-0.5 text-[10px]">
-                        After:
-                      </span>
-                      <p className="text-gray-700 font-medium">{s.after}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Main Project Gallery Section */}
       <section className="py-[60px] px-4 bg-gray-50 border-t border-b border-gray-100">
@@ -507,6 +549,368 @@ function OurWorkPage() {
         </div>
       </section>
 
+      {/* Featured Detailed Project Case Studies */}
+      <section className="py-[60px] px-4 bg-white border-b border-gray-150">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="inline-flex items-center gap-2 text-[#008000] text-xs uppercase tracking-widest font-bold mb-4">
+              <span className="size-1.5 rounded-full bg-[#008000]" /> In-Depth Project Profiles
+            </span>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-gray-900 mb-4">
+              Featured Construction Case Studies
+            </h2>
+            <p className="text-gray-600 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+              Explore how Jhay's Construction solves real structural challenges, installs high-grade materials, and executes flawless remodels across Central New Jersey.
+            </p>
+          </div>
+
+          <div className="space-y-16">
+            {/* Case Study 1: Two-Story Addition */}
+            <article className="bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-200/80 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-gray-200">
+                  <img
+                    src={f1}
+                    alt="Completed two-story home addition and structural timber framing in Howell Township NJ by Jhay's Construction"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl overflow-hidden aspect-[4/3] bg-gray-200">
+                    <img
+                      src={f2}
+                      alt="Structural timber wall framing and floor joists in Howell NJ"
+                      width={400}
+                      height={300}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-xl overflow-hidden aspect-[4/3] bg-gray-200">
+                    <img
+                      src={f3}
+                      alt="Engineered header placement and new home addition framing by Jhay's Construction"
+                      width={400}
+                      height={300}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-[#008000] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    Home Additions & Framing
+                  </span>
+                  <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                    <MapPin className="size-3.5 text-[#008000]" /> Howell Township, Monmouth County, NJ
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-900 leading-tight">
+                  1,150 Sq. Ft. Two-Story Addition & Structural Framing
+                </h3>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Project Scope</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Excavation, poured concrete foundation, ground-floor expanded living room, second-story primary master suite, walk-in closets, and roof tie-in.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Materials Used</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      #1 Kiln-dried Douglas Fir framing lumber, engineered LVL ridge headers, ZIP System wall sheathing, Simpson Strong-Tie hardware.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 text-xs md:text-sm text-gray-700 leading-relaxed">
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Construction Process:</strong>
+                    Excavated 36" frost-line footers in Howell soil, poured 10" reinforced concrete walls, erected structural timber framing, placed engineered floor trusses, and tied in the new roofline with continuous ice-and-water shield flashing.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Challenges & Solution:</strong>
+                    Tying the addition's roofline into the original 1990s colonial without puncturing existing living quarters during seasonal rains. We installed temporary protective tarping systems and completed the structural tie-in within a continuous 48-hour dry weather window.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Results:</strong>
+                    Passed all municipal Howell Township building, framing, and insulation inspections on the first review. Added 1,150 sq. ft. of comfortable living space.
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-4 border-t border-gray-200">
+                  <a
+                    href="/services/home-additions"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 hover:underline"
+                  >
+                    View Home Additions Service Details →
+                  </a>
+                  <a
+                    href="/estimate"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#008000] hover:bg-green-800 transition-colors shadow-sm ml-auto"
+                  >
+                    Get Free Estimate For An Addition
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* Case Study 2: Kitchen Remodeling */}
+            <article className="bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-200/80 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-gray-200">
+                  <img
+                    src={kitchenImg}
+                    alt="Custom open-concept kitchen remodeling with waterfall quartz island in Freehold NJ by Jhay's Construction"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-[#008000] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    Kitchen Remodeling
+                  </span>
+                  <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                    <MapPin className="size-3.5 text-[#008000]" /> Freehold, NJ
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-900 leading-tight">
+                  Open-Concept Gourmet Kitchen & Quartz Waterfall Island
+                </h3>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Project Scope</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Complete gut renovation, load-bearing partition wall removal, flush LVL ceiling beam installation, custom island, electrical sub-panel upgrade.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Materials Used</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Solid maple painted shaker cabinets with soft-close Blum hinges, Calacatta Gold quartz countertops, handmade glazed subway tile backsplash.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 text-xs md:text-sm text-gray-700 leading-relaxed">
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Construction Process:</strong>
+                    Installed temporary shoring walls, removed the central load-bearing divider, pocketed a triple 14" LVL beam inside the ceiling joists for an uninterrupted flush ceiling, ran dedicated 20A GFCI circuits, installed custom cabinetry, and precision-templated quartz.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Challenges & Solution:</strong>
+                    Hidden HVAC ductwork in the partition wall required rerouting; our mechanical team relocated returns through the basement ceiling joists without losing floor space.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Results:</strong>
+                    Delivered a spacious, sunlit kitchen completed on schedule in 4.5 weeks, transforming the daily home life for the homeowners.
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-4 border-t border-gray-200">
+                  <a
+                    href="/services/kitchen-remodeling"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 hover:underline"
+                  >
+                    Explore Kitchen Remodeling Services →
+                  </a>
+                  <a
+                    href="/estimate"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#008000] hover:bg-green-800 transition-colors shadow-sm ml-auto"
+                  >
+                    Request Kitchen Estimate
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* Case Study 3: Bathroom Remodeling */}
+            <article className="bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-200/80 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-gray-200">
+                  <img
+                    src={bathroomImg}
+                    alt="Luxury walk-in shower and master bathroom remodel in Brick Township NJ by Jhay's Construction"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-[#008000] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    Bathroom Remodeling
+                  </span>
+                  <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                    <MapPin className="size-3.5 text-[#008000]" /> Brick Township, Ocean County, NJ
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-900 leading-tight">
+                  Master Bath Spa Remodel with Zero-Threshold Walk-In Shower
+                </h3>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Project Scope</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Demolition of outdated fiberglass shower insert and whirlpool tub, floor joist reinforcement, full Schluter-KERDI waterproofing envelope, linear drain installation, custom vanity.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Materials Used</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Schluter-KERDI waterproof membrane, 24"x48" rectified porcelain tiles, river pebble shower floor, 3/8" frameless tempered sliding glass, thermostatic shower valve.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 text-xs md:text-sm text-gray-700 leading-relaxed">
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Construction Process:</strong>
+                    Stripped room to framing, leveled subfloor with self-leveling underlayment, recessed shower floor joists to achieve a true zero-threshold walk-in entry, performed 24-hour flood test of waterproofing, and tiled with zero lippage tile leveling clips.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Challenges & Solution:</strong>
+                    Coastal humidity in Ocean County demands 100% moisture barrier integrity. We wrapped all adjacent drywall corners with vapor-tight membrane bands to eliminate any mildew risk.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Results:</strong>
+                    A safe, accessible, spa-like walk-in shower with flawless drainage and durable coastal resilience.
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-4 border-t border-gray-200">
+                  <a
+                    href="/services/bathroom-remodeling"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 hover:underline"
+                  >
+                    View Bathroom Remodeling Services →
+                  </a>
+                  <a
+                    href="/estimate"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#008000] hover:bg-green-800 transition-colors shadow-sm ml-auto"
+                  >
+                    Request Bathroom Estimate
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* Case Study 4: Patio Installation */}
+            <article className="bg-gray-50 rounded-3xl p-6 md:p-10 border border-gray-200/80 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-gray-200">
+                  <img
+                    src={b3}
+                    alt="Custom paver patio installation with outdoor living features in Howell NJ by Jhay's Construction"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-xl overflow-hidden aspect-[16/9] bg-gray-200">
+                  <img
+                    src={p1}
+                    alt="Stone retaining wall and paver hardscaping in Howell Township NJ"
+                    width={600}
+                    height={340}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-[#008000] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    Patio Installation & Hardscaping
+                  </span>
+                  <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                    <MapPin className="size-3.5 text-[#008000]" /> Howell Township, NJ
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-900 leading-tight">
+                  800 Sq. Ft. Multi-Level Paver Patio & Retaining Wall
+                </h3>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Project Scope</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      Yard grading, 9" soil excavation, compacted crushed aggregate foundation, interlocking pavers, sitting retaining wall, integrated steps, and fire ring.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-gray-150">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-gray-400 mb-1">Materials Used</h4>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      High-density interlocking concrete pavers with ArmorTec surface protection, dense graded aggregate (DGA) base, non-woven geotextile fabric, polymeric locking sand.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 text-xs md:text-sm text-gray-700 leading-relaxed">
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Construction Process:</strong>
+                    Excavated unstable organic topsoil, rolled out stabilization fabric, compacted 6 inches of crushed stone in 2-inch lifts with commercial plate tampers, screeded 1" sharp concrete sand, installed pavers with spiked PVC edging, and swept polymeric joint sand.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Challenges & Solution:</strong>
+                    A 4% backyard slope channeled stormwater against the rear foundation. We incorporated a 1.5% positive drainage pitch combined with a perforated French drain behind the retaining wall to direct all runoff away from the home.
+                  </div>
+                  <div>
+                    <strong className="text-gray-900 block font-semibold mb-0.5">Results:</strong>
+                    Zero settling, zero puddling, and a stunning outdoor entertainment area that will endure New Jersey freeze-thaw cycles for decades.
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-4 border-t border-gray-200">
+                  <a
+                    href="/services/patio-installation"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 hover:underline"
+                  >
+                    View Patio & Hardscaping Details →
+                  </a>
+                  <a
+                    href="/estimate"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-bold text-white bg-[#008000] hover:bg-green-800 transition-colors shadow-sm ml-auto"
+                  >
+                    Request Patio Estimate
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Quality Promise */}
       <section className="py-[60px] px-4 bg-white">
         <div className="max-w-4xl mx-auto text-center">
@@ -517,7 +921,7 @@ function OurWorkPage() {
             Standards Built to Last
           </h2>
           <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-10 max-w-xl mx-auto">
-            We don't take shortcuts. Every home renovation, driveway pour, and deck construction is handled with the utmost care, utilizing premium materials and vetted local crews.
+            We don't take shortcuts. Every home renovation, driveway pour, and patio installation is handled with the utmost care, utilizing premium materials and vetted local crews.
           </p>
 
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-left">
@@ -532,9 +936,9 @@ function OurWorkPage() {
                   className="size-8 rounded-full text-white flex items-center justify-center mb-4 shrink-0"
                   style={{ backgroundColor: "#008000" }}
                 >
-                  <Check className="size-4.5" />
+                  <Check className="size-4.5" aria-hidden="true" />
                 </div>
-                <h4 className="font-bold text-gray-900 text-sm mb-1">{p.title}</h4>
+                <h3 className="font-bold text-gray-900 text-sm mb-1">{p.title}</h3>
                 <p className="text-[11px] text-gray-500 leading-normal">{p.desc}</p>
               </div>
             ))}
@@ -560,7 +964,7 @@ function OurWorkPage() {
               href="/estimate"
               className="inline-flex items-center gap-2 bg-white text-green-800 hover:bg-gray-150 px-8 py-4 rounded-full font-semibold text-base shadow-lg transition-all hover:scale-[1.01]"
             >
-              Get A Free Estimate <ArrowRight className="size-4 text-[#008000]" />
+              Get A Free Estimate <ArrowRight className="size-4 text-[#008000]" aria-hidden="true" />
             </a>
             <a
               href="/contact"
@@ -571,6 +975,7 @@ function OurWorkPage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
 
